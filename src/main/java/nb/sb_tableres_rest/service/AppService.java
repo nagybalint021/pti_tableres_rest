@@ -1,13 +1,21 @@
 package nb.sb_tableres_rest.service;
 
+import nb.sb_tableres_rest.dto.AvailableTimeRequestDTO;
+import nb.sb_tableres_rest.dto.AvailableTimeResponseDTO;
 import nb.sb_tableres_rest.dto.RestaurantDTO;
 import nb.sb_tableres_rest.dto.RestaurantResponseDTO;
 import nb.sb_tableres_rest.model.Restaurant;
 import nb.sb_tableres_rest.repository.ReservationRepository;
 import nb.sb_tableres_rest.repository.RestaurantRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.client.RestClientResponseException;
 
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
+import java.util.stream.IntStream;
 import java.util.stream.StreamSupport;
 
 @Service
@@ -23,6 +31,28 @@ public class AppService {
 
     public RestaurantResponseDTO getAllRestaurants() {
         return new RestaurantResponseDTO(StreamSupport.stream(restaurantRepo.findAll().spliterator(), false).map(this::convertRestaurantToDTO).toList());
+    }
+
+    public AvailableTimeResponseDTO getAvailableTimes(AvailableTimeRequestDTO availableTimeRequestDTO) {
+        AvailableTimeResponseDTO dto = new AvailableTimeResponseDTO(new ArrayList<>());
+
+        Optional<Restaurant> restaurantOpt = restaurantRepo.findById(availableTimeRequestDTO.getRestaurantId());
+
+        if (restaurantOpt.isPresent()) {
+            Restaurant restaurant = restaurantOpt.get();
+
+            if (restaurant.getCapacity() >= availableTimeRequestDTO.getPerson()) {
+                List<Integer> availableTimes = new ArrayList<>(IntStream.range(restaurant.getOpen(), restaurant.getClose()).boxed().toList());
+
+                availableTimes.removeAll(reservationRepo.getNotAvailableTimes(availableTimeRequestDTO));
+
+                dto.setTimeList(availableTimes);
+            }
+        } else {
+            throw new RestClientResponseException("Restaurant not found", HttpStatus.BAD_REQUEST, "", null, null, null);
+        }
+
+        return dto;
     }
 
     private RestaurantDTO convertRestaurantToDTO(Restaurant restaurant) {

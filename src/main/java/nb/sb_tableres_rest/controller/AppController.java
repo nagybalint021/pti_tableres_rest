@@ -1,12 +1,14 @@
 package nb.sb_tableres_rest.controller;
 
+import nb.sb_tableres_rest.dto.AvailableTimeRequestDTO;
+import nb.sb_tableres_rest.dto.AvailableTimeResponseDTO;
 import nb.sb_tableres_rest.dto.RestaurantResponseDTO;
 import nb.sb_tableres_rest.service.AppService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
+@CrossOrigin("*")
 @RestController
 public class AppController {
     private final AppService service;
@@ -19,5 +21,10 @@ public class AppController {
     @GetMapping("/restaurant/all")
     public ResponseEntity<RestaurantResponseDTO> getAllRestaurants() {
         return ResponseEntity.ok(service.getAllRestaurants());
+    }
+
+    @PostMapping("/restaurant/available")
+    public ResponseEntity<AvailableTimeResponseDTO> getAvailableTime(@RequestBody AvailableTimeRequestDTO dto) {
+        return ResponseEntity.ok(service.getAvailableTimes(dto));
     }
 }
