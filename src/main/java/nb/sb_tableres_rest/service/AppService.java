@@ -1,0 +1,31 @@
+package nb.sb_tableres_rest.service;
+
+import nb.sb_tableres_rest.dto.RestaurantDTO;
+import nb.sb_tableres_rest.dto.RestaurantResponseDTO;
+import nb.sb_tableres_rest.model.Restaurant;
+import nb.sb_tableres_rest.repository.ReservationRepository;
+import nb.sb_tableres_rest.repository.RestaurantRepository;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import java.util.stream.StreamSupport;
+
+@Service
+public class AppService {
+    private final RestaurantRepository restaurantRepo;
+    private final ReservationRepository reservationRepo;
+
+    @Autowired
+    public AppService(RestaurantRepository restaurantRepo, ReservationRepository reservationRepo) {
+        this.restaurantRepo = restaurantRepo;
+        this.reservationRepo = reservationRepo;
+    }
+
+    public RestaurantResponseDTO getAllRestaurants() {
+        return new RestaurantResponseDTO(StreamSupport.stream(restaurantRepo.findAll().spliterator(), false).map(this::convertRestaurantToDTO).toList());
+    }
+
+    private RestaurantDTO convertRestaurantToDTO(Restaurant restaurant) {
+        return new RestaurantDTO(restaurant.getId(), restaurant.getName(), restaurant.getCapacity(), restaurant.getOpen(), restaurant.getClose());
+    }
+}
