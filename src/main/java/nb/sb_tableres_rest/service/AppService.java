@@ -1,9 +1,7 @@
 package nb.sb_tableres_rest.service;
 
-import nb.sb_tableres_rest.dto.AvailableTimeRequestDTO;
-import nb.sb_tableres_rest.dto.AvailableTimeResponseDTO;
-import nb.sb_tableres_rest.dto.RestaurantDTO;
-import nb.sb_tableres_rest.dto.RestaurantResponseDTO;
+import nb.sb_tableres_rest.dto.*;
+import nb.sb_tableres_rest.model.Reservation;
 import nb.sb_tableres_rest.model.Restaurant;
 import nb.sb_tableres_rest.repository.ReservationRepository;
 import nb.sb_tableres_rest.repository.RestaurantRepository;
@@ -50,6 +48,18 @@ public class AppService {
             }
         } else {
             throw new RestClientResponseException("Restaurant not found", HttpStatus.BAD_REQUEST, "", null, null, null);
+        }
+
+        return dto;
+    }
+
+    public SimpleResponseDTO reserve(ReserveRequestDTO reserveRequestDTO) {
+        SimpleResponseDTO dto = new SimpleResponseDTO("NOK");
+
+        Reservation reservation = reservationRepo.save(new Reservation(null, reserveRequestDTO.getRestaurantId(), reserveRequestDTO.getName(), reserveRequestDTO.getEmail(), reserveRequestDTO.getPerson(), reserveRequestDTO.getDay(), reserveRequestDTO.getTime()));
+
+        if (reservation.getId() != null) {
+            dto.setMessage(reservation.getId().toString());
         }
 
         return dto;
