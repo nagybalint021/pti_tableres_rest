@@ -8,15 +8,17 @@ public class ReserveRequestDTO {
     private String email;
     private Integer person;
     private LocalDate day;
-    private Integer time;
+    private Integer startTime;
+    private Integer endTime;
 
-    public ReserveRequestDTO(Integer restaurantId, String name, String email, Integer person, LocalDate day, Integer time) {
+    public ReserveRequestDTO(Integer restaurantId, String name, String email, Integer person, LocalDate day, Integer startTime, Integer endTime) {
         this.restaurantId = restaurantId;
         this.name = name;
         this.email = email;
         this.person = person;
         this.day = day;
-        this.time = time;
+        this.startTime = startTime;
+        this.endTime = endTime;
     }
 
     public Integer getRestaurantId() {
@@ -59,11 +61,19 @@ public class ReserveRequestDTO {
         this.day = day;
     }
 
-    public Integer getTime() {
-        return time;
+    public Integer getStartTime() {
+        return startTime;
     }
 
-    public void setTime(Integer time) {
-        this.time = time;
+    public void setStartTime(Integer startTime) {
+        this.startTime = startTime;
+    }
+
+    public Integer getEndTime() {
+        return endTime;
+    }
+
+    public void setEndTime(Integer endTime) {
+        this.endTime = endTime;
     }
 }

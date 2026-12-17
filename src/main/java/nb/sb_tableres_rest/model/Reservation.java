@@ -28,16 +28,20 @@ public class Reservation {
     private LocalDate day;
 
     @Column
-    private Integer time;
+    private Integer startTime;
 
-    public Reservation(Integer id, Integer restaurant_id, String name, String email, Integer person, LocalDate day, Integer time) {
+    @Column
+    private Integer endTime;
+
+    public Reservation(Integer id, Integer restaurant_id, String name, String email, Integer person, LocalDate day, Integer startTime, Integer endTime) {
         this.id = id;
         this.restaurant_id = restaurant_id;
         this.name = name;
         this.email = email;
         this.person = person;
         this.day = day;
-        this.time = time;
+        this.startTime = startTime;
+        this.endTime = endTime;
     }
 
     public Integer getId() {
@@ -88,11 +92,19 @@ public class Reservation {
         this.day = day;
     }
 
-    public Integer getTime() {
-        return time;
+    public Integer getStartTime() {
+        return startTime;
     }
 
-    public void setTime(Integer time) {
-        this.time = time;
+    public void setStartTime(Integer startTime) {
+        this.startTime = startTime;
+    }
+
+    public Integer getEndTime() {
+        return endTime;
+    }
+
+    public void setEndTime(Integer endTime) {
+        this.endTime = endTime;
     }
 }

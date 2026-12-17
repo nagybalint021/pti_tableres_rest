@@ -9,6 +9,6 @@ import org.springframework.data.repository.query.Param;
 import java.util.List;
 
 public interface ReservationRepository extends CrudRepository<Reservation, Integer> {
-    @Query("SELECT time FROM reservation WHERE day = :#{#dto.day} GROUP BY time HAVING ((SELECT capacity FROM restaurant WHERE id = :#{#dto.restaurantId}) - SUM(person)) < :#{#dto.person}")
-    List<Integer> getNotAvailableTimes(@Param("dto") AvailableTimeRequestDTO dto);
+    @Query("SELECT * FROM reservation WHERE day = :#{#dto.day} AND restaurant_id = :#{#dto.restaurantId}")
+    List<Reservation> getReservationsByRestaurant(@Param("dto") AvailableTimeRequestDTO dto);
 }
